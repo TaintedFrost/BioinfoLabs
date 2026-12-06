@@ -1,0 +1,71 @@
+A very early step in splice site recognition is exon definition, A process that is as yet poorley understood.
+Comunication between the 2 ends of an exon is bellived to be required for this step.
+Computational discovery of the exon-intron border, or the intron-exon border, or the transcription factor binding sites is the
+challanging but inportant problem in bioinformatics.
+
+Implement a software applicationfor DNA-Motif finding by  following the steps bellow:
+-A total of 10 known motif sequences are given
+
+  |1|2|3|4|5|6|7|8|9
+1 |G A G G T A A A C
+2 |T C C G T A A G T
+3 |C A G G T T G G A
+4 |A C A G T C A G T
+5 |T A G G T C A T T
+6 |T A G G T A C T G
+7 |A T G G T A A C T
+8 |C A G G T A T A C
+9 |T G T G T G A G T
+10|A A G G T A A G T
+
+ARN=E1-E2+...
+
+
+These seq. represent the exon-intron boundary
+1. Make the Count matrix
+2. Make the weight matrix
+3. Amke the relative frq. matrix
+4. Make the log-likelyhood matrix
+
+Log-likelyhood=ln(P(N)/NULL MODEL)
+In a random sequence P(A)=P(T)=P(G)=P(C)=1/4=0.25
+
+
+PWM
+  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+A |0.3 0.2 0.1  0   0  0.6 0.7 0.2 0.1
+T |0.4 0.1 0.1  0   1  0.1 0.1 0.3 0.6
+C |0.2 0.2 0.1  0   0  0.2 0.1 0.1 0.1
+G |0.1 0.1 0.7  1   0  0.1 0.1 0.5 0.1
+
+LLM
+  | 1   | 2    | 3   | 4   | 5     | 6   | 7   | 8    | 9 
+A |0.18  0.87   -0.91  -inf  -inf   0.7   1.02  -0.22  -0.91
+T |0.47  -0.91  -0.91  -inf  1.56   -0.9  -0.91  -0.22  0.87
+C |-0.22 -0.22  -0.91  -inf  -inf   -0.22  -0.91  -0.22  0.87
+G |-0.91 -0.91  1.02   1.38  -inf   -0.41  0.41 -inf -0.91
+
+S= AATTGCATCGG
+we take first 9
+Sw1=0.18+0.87-0.91-inf-inf+0.87-0.91-0.22-0.22=0.51
+      1    2   3    4    5   6   7   8    9
+
+Sw2=0.18+0.91+... = -2.115
+Sw3=-1.46
+////////////////////////////////////////////////////////////////////////
+New today:
+S1=ACGTCCATAG
+  |A|T|C|G|
+A | | | | |
+T | | | | |
+C | | | | |
+G | | | | |
+
+
+
+S2=ATTCGGATGC
+  |A|T|C|G|
+A | | | | |
+T | | | | |
+C | | | | |
+G | | | | |

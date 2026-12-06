@@ -1,3 +1,5 @@
 # BioinfoLabs
-
-1241EA
+Scrob Sebastian-Mina 1241EA
+Bioinformatics
+Paul A. Gagniuc 
+UPB FILS engleza
